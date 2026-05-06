@@ -113,7 +113,8 @@ function buildAuth() {
   return auth;
 }
 
-const APP_URL = process.env.APP_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+let APP_URL = process.env.APP_URL || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000");
+if (APP_URL.endsWith("/")) APP_URL = APP_URL.slice(0, -1);
 
 // --- API Routes ---
 
