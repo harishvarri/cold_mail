@@ -1,0 +1,600 @@
+{
+  "name": "smtp",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "ccb145ae-d810-44aa-bccb-78ceaeda7696",
+      "name": "Daily Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -3824,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1gDHq1XHz939y-xLVZUbgX2uDspfLEjFfCgO_o6RpTrY/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1gDHq1XHz939y-xLVZUbgX2uDspfLEjFfCgO_o6RpTrY/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "id": "8a950bd1-b429-4ec9-8bad-c858251bb0a4",
+      "name": "Read Company Data",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -3600,
+        32
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lQ31v0Z0HsMzGQYg",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d905944c-0d8b-41f2-8c86-61b4870501e9",
+              "name": "COMPANY NAME",
+              "value": "={{ $json['COMPANY NAME'] }}",
+              "type": "string"
+            },
+            {
+              "id": "b266142d-2a0f-4a8d-ab3b-55e7cbafed16",
+              "name": "ROLE NAME",
+              "value": "={{ $json['ROLE NAME'] }}",
+              "type": "string"
+            },
+            {
+              "id": "54db4741-ff78-4ed7-bf51-16cb59503f23",
+              "name": "recipient_email",
+              "value": "={{ $json.recipient_email }}",
+              "type": "string"
+            },
+            {
+              "id": "b75c1e08-5708-4ec1-b22e-f7124428e608",
+              "name": "Candidate Email",
+              "value": "={{ $json['Candidate Email'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "9a27cecc-8d88-4484-b075-34ff3f022fb8",
+      "name": "Prepare Email Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -2256,
+        -64
+      ],
+      "alwaysOutputData": true,
+      "executeOnce": false,
+      "retryOnFail": true
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-3",
+              "name": "recipient_email",
+              "value": "={{ $(\"Prepare Email Data\").item.json.recipient_email }}",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "email_sent",
+              "value": "Yes",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "sent_date",
+              "value": "={{ $now.toFormat(\"yyyy-MM-dd HH:mm:ss\") }}",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "status",
+              "value": "Sent",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "error_message",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "9f5d4975-4371-4c2e-9ddc-9082235364a8",
+              "name": "COMPANY NAME",
+              "value": "={{ $('Prepare Email Data').item.json['COMPANY NAME'] }}",
+              "type": "string"
+            },
+            {
+              "id": "b38e6be3-d0a4-4a7e-ae9c-faac5f3471c9",
+              "name": "ROLE NAME",
+              "value": "={{ $('Prepare Email Data').item.json['ROLE NAME'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "d5ae7af3-e454-4e05-bdbb-c34ddd1f5433",
+      "name": "Prepare Tracker Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1808,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1-CQ8RXFZ-C77i73v0Phz2CLn7pmKAuzWuySFRd9Pi7E/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/1-CQ8RXFZ-C77i73v0Phz2CLn7pmKAuzWuySFRd9Pi7E/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "recipient_email",
+              "displayName": "recipient_email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "email_sent",
+              "displayName": "email_sent",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "sent_date",
+              "displayName": "sent_date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "error_message",
+              "displayName": "error_message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "COMPANY NAME",
+              "displayName": "COMPANY NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "ROLE NAME",
+              "displayName": "ROLE NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "id": "319b676e-abd2-420a-8369-b3ee0de9505d",
+      "name": "Update Tracker Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        -1584,
+        32
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "lQ31v0Z0HsMzGQYg",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "id-1",
+              "leftValue": "={{ $json.recipient_email }}",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "94467b90-6dc2-4621-b480-03eb1f5a7fe5",
+      "name": "Check Email Found",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -2480,
+        32
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "id-1",
+              "name": "COMPANY NAME",
+              "value": "={{ $(\"Read Company Data\").item.json[\"COMPANY NAME\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "id-2",
+              "name": "ROLE NAME",
+              "value": "={{ $(\"Read Company Data\").item.json[\"ROLE NAME\"] }}",
+              "type": "string"
+            },
+            {
+              "id": "id-3",
+              "name": "recipient_email",
+              "value": "Not Found",
+              "type": "string"
+            },
+            {
+              "id": "id-4",
+              "name": "email_sent",
+              "value": "No",
+              "type": "string"
+            },
+            {
+              "id": "id-5",
+              "name": "sent_date",
+              "value": "={{ $now.toFormat(\"yyyy-MM-dd HH:mm:ss\") }}",
+              "type": "string"
+            },
+            {
+              "id": "id-6",
+              "name": "status",
+              "value": "Failed - No Email Found",
+              "type": "string"
+            },
+            {
+              "id": "id-7",
+              "name": "error_message",
+              "value": "No recruiter email found",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "18862991-d46e-4232-b842-169904c87441",
+      "name": "Prepare Error Tracker Data",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1808,
+        128
+      ]
+    },
+    {
+      "parameters": {
+        "url": "=https://api.hunter.io/v2/domain-search?domain={{ $json[\"COMPANY NAME\"] }}.com&api_key=7ca0a8bf5f3298f99d9eb1c969dbd339ebf594bb&limit=1",
+        "options": {
+          "response": {
+            "response": {
+              "neverError": true,
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "id": "7148cbf2-0f1a-4a39-83d3-045e84fa9869",
+      "name": "Find Company Emails (Hunter.io)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -3152,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Get all incoming items (multiple companies × multiple emails)\nconst items = $input.all();\n\n// Store unique company → best email\nconst companyMap = {};\n\nfor (const item of items) {\n  const company = item.json.data?.organization || item.json[\"COMPANY NAME\"];\n  const emails = item.json.data?.emails || [];\n\n  if (!company || emails.length === 0) continue;\n\n  // Pick best email:\n  // 1. valid email\n  // 2. highest confidence\n  let bestEmail = emails\n    .filter(e => e.value)\n    .sort((a, b) => {\n      const validA = a.verification?.status === \"valid\" ? 1 : 0;\n      const validB = b.verification?.status === \"valid\" ? 1 : 0;\n\n      if (validA !== validB) return validB - validA;\n\n      return (b.confidence || 0) - (a.confidence || 0);\n    })[0];\n\n  // Store only ONE email per company\n  if (!companyMap[company]) {\n    companyMap[company] = {\n      \"COMPANY NAME\": company,\n      recipient_email: bestEmail.value\n    };\n  }\n}\n\n// Convert to n8n format\nreturn Object.values(companyMap).map(e => ({ json: e }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -2928,
+        112
+      ],
+      "id": "9b0feda0-2176-42ca-9dab-a488c80bb85e",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "maxItems": 10
+      },
+      "type": "n8n-nodes-base.limit",
+      "typeVersion": 1,
+      "position": [
+        -3376,
+        32
+      ],
+      "id": "5b5be4ea-3d08-46e4-85bc-967b4edf417a",
+      "name": "Limit"
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "fieldsToMatchString": "['COMPANY NAME']",
+        "joinMode": "keepEverything",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        -2704,
+        32
+      ],
+      "id": "4a8c9fa8-d31b-482f-ab89-eb8c0fd3e60c",
+      "name": "Merge",
+      "alwaysOutputData": false
+    },
+    {
+      "parameters": {
+        "fromEmail": "={{ $('Read Company Data').item.json['Candidate Email'] }}",
+        "toEmail": "={{ $json.recipient_email }}",
+        "subject": "=Application for {{ $json['ROLE NAME'] }} position at {{ $json['COMPANY NAME'] }}",
+        "emailFormat": "text",
+        "text": "=Dear Hiring Manager,\n\nI am writing to express my interest in the {{ $json['ROLE NAME'] }} position at {{ $json['COMPANY NAME'] }}. I have submitted my application and would appreciate the opportunity to discuss how my skills and experience align with your requirements.\n\nThank you for your consideration.\n\nBest regards",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        -2032,
+        -64
+      ],
+      "id": "b6286a5b-c9c3-42c7-8838-a98feb65634b",
+      "name": "Send an Email",
+      "webhookId": "63c2cc68-a799-4ec5-bb7d-3939fdfc1a72",
+      "credentials": {
+        "smtp": {
+          "id": "OphnaoHZEITUeN9X",
+          "name": "SMTP account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Daily Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Company Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Company Data": {
+      "main": [
+        [
+          {
+            "node": "Limit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Email Data": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Tracker Data": {
+      "main": [
+        [
+          {
+            "node": "Update Tracker Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Email Found": {
+      "main": [
+        [
+          {
+            "node": "Prepare Email Data",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Prepare Error Tracker Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Error Tracker Data": {
+      "main": [
+        [
+          {
+            "node": "Update Tracker Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Find Company Emails (Hunter.io)": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Limit": {
+      "main": [
+        [
+          {
+            "node": "Find Company Emails (Hunter.io)",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Check Email Found",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send an Email": {
+      "main": [
+        [
+          {
+            "node": "Prepare Tracker Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "e1d9cf6e-19b1-412a-8644-6586a8401460",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "1996dcdf69d8ded748c3d38aa9fdde430c845355f4ac47b047a2e308f12853ff"
+  },
+  "id": "J2mt303kc3CTyGew",
+  "tags": []
+}

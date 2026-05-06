@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Space Grotesk", serif;
+  --color-bg-main: #050505;
+  --color-bg-sidebar: #080808;
+  --color-bg-header: #070707;
+  --color-bg-card: #0c0c0c;
+  --color-accent: #3b82f6;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-[var(--color-bg-main)] text-gray-400 antialiased;
+  }
+}

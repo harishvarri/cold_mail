@@ -1,0 +1,6 @@
+{
+  "name": "ReachOut Pro",
+  "description": "AI-powered cold email automation system that discovers recruiter emails from job applications and sends personalized outreach via Gmail.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}
